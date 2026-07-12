@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use &middot; Sleepdrift: White Noise Mixer</title>
+<meta name="description" content="Terms of Use for Sleepdrift: White Noise Mixer, including auto-renewing subscription terms, Apple's standard EULA, and the not-medical-advice disclaimer.">
+<style>
+  :root{
+    --bg:#0B0C19;
+    --surface:#16182B;
+    --surface-2:#1E2138;
+    --text:#F2F3FA;
+    --muted:#B3B7CD;
+    --accent:#7367FB;
+    --accent-soft:rgba(115,103,251,0.14);
+    --border:rgba(242,243,250,0.10);
+    --radius:14px;
+    --maxw:760px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Helvetica Neue",sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover,a:focus{text-decoration:underline;}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,12,25,0.92);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;
+    padding:14px 20px;max-width:1000px;margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:9px;
+    font-weight:700;font-size:1.05rem;color:var(--text);
+    text-decoration:none;margin-right:auto;letter-spacing:-0.01em;
+  }
+  .brand:hover{text-decoration:none;}
+  .brand .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft);
+    flex:none;
+  }
+  .nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;}
+  .nav a{color:var(--muted);font-size:0.95rem;font-weight:500;text-decoration:none;}
+  .nav a:hover,.nav a:focus{color:var(--text);text-decoration:none;}
+  .nav a[aria-current="page"]{color:var(--text);font-weight:600;}
+
+  .page-head{
+    padding:56px 0 32px;
+    border-bottom:1px solid var(--border);
+    background:radial-gradient(800px 340px at 50% -30%, rgba(115,103,251,0.18), transparent 70%);
+  }
+  h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-0.025em;font-weight:800;}
+  .effective{color:var(--muted);font-size:0.92rem;margin:0;}
+
+  main{padding:40px 0 64px;}
+  h2{
+    font-size:1.3rem;line-height:1.3;margin:40px 0 12px;
+    letter-spacing:-0.015em;font-weight:700;padding-top:8px;
+  }
+  h2:first-of-type{margin-top:0;}
+  h3{font-size:1.03rem;margin:24px 0 8px;font-weight:650;}
+  p{margin:0 0 16px;color:var(--muted);}
+  p.lead{color:var(--text);font-size:1.08rem;}
+  strong{color:var(--text);font-weight:650;}
+  ul,ol{margin:0 0 16px;padding-left:22px;color:var(--muted);}
+  li{margin-bottom:8px;}
+  li::marker{color:var(--accent);}
+
+  .callout{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid rgba(115,103,251,0.30);
+    border-radius:18px;
+    padding:26px;
+    margin:0 0 32px;
+  }
+  .callout h2{margin-top:0;font-size:1.2rem;}
+  .callout p:last-child{margin-bottom:0;}
+  .callout .btn{margin-top:6px;}
+
+  .btn{
+    display:inline-block;
+    background:var(--accent);color:#fff;
+    font-weight:650;font-size:0.95rem;
+    padding:11px 20px;border-radius:10px;
+    text-decoration:none;
+  }
+  .btn:hover,.btn:focus{background:#5D50F0;text-decoration:none;color:#fff;}
+
+  .warn{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:10px;
+    padding:20px 22px;
+    margin:0 0 24px;
+  }
+  .warn h2{margin-top:0;}
+  .warn p:last-child{margin-bottom:0;}
+
+  .note{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:10px;
+    padding:16px 18px;
+    margin:0 0 24px;
+  }
+  .note p{margin:0;font-size:0.96rem;}
+
+  table{width:100%;border-collapse:collapse;margin:0 0 24px;font-size:0.95rem;}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;}
+  th{color:var(--text);font-weight:650;background:var(--surface);}
+  td:first-child{color:var(--text);}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+  .site-footer{
+    border-top:1px solid var(--border);
+    background:#090A15;
+    padding:36px 0;
+    color:var(--muted);font-size:0.9rem;
+  }
+  .footer-inner{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;max-width:1000px;}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:0;padding:0;}
+  .footer-links a{color:var(--muted);}
+  .footer-links a:hover,.footer-links a:focus{color:var(--text);}
+  .site-footer p{margin:0;}
+  .site-footer li::marker{content:"";}
+
+  @media(min-width:760px){h1{font-size:2.5rem;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Sleepdrift</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html" aria-current="page">Terms</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>Terms of Use</h1>
+    <p class="effective">Sleepdrift: White Noise Mixer &middot; Effective 12 July 2026</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <div class="callout">
+      <h2>Terms of Use (EULA)</h2>
+      <p>Auto-renewing subscriptions and purchases in Sleepdrift are governed by <strong>Apple's standard End User License Agreement (the Apple Standard EULA)</strong>, which applies to this app in full. Please read it &mdash; by purchasing or using Sleepdrift you agree to it, together with the additional terms set out on this page.</p>
+      <p><a class="btn" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Read the Apple Standard EULA</a></p>
+    </div>
+
+    <h2>1. Agreement</h2>
+    <p>These Terms of Use ("Terms") govern your use of Sleepdrift: White Noise Mixer ("Sleepdrift", "the app"), an iOS application developed by <strong>MD Shahariar Nazim Joy</strong> ("we", "us", "the developer"). By downloading, purchasing, or using the app you agree to these Terms and to Apple's Standard EULA, available at <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>. If you do not agree, do not use the app.</p>
+    <p>Where these Terms and the Apple Standard EULA address the same subject, the Apple Standard EULA governs your licence to use the app.</p>
+
+    <h2>2. What Sleepdrift is</h2>
+    <p>Sleepdrift is a white-noise and sleep-sounds app. It offers 54 sounds, all of which are synthesised on your device in real time by a built-in DSP engine &mdash; the app contains no audio recordings and no audio files. It provides a multi-track mixer with per-sound volume faders, a fade-out sleep timer, saved mixes, background audio, and Control Center support.</p>
+
+    <h2>3. Purchase required</h2>
+    <p class="lead"><strong>Sleepdrift requires a purchase to use.</strong> The app is behind a paywall and there is no free tier. You must hold an active subscription or the one-time Lifetime purchase in order to access the sounds and the mixer.</p>
+
+    <h2>4. Subscription terms</h2>
+    <p>Sleepdrift offers the following purchase options. Prices shown are <strong>US App Store prices and vary by region</strong>; the price applicable to you is the one shown in the app at the moment of purchase, in your local currency.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Length</th>
+            <th scope="col">Price</th>
+            <th scope="col">Renewal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sleepdrift Monthly</td>
+            <td>1 month</td>
+            <td>US$2.99</td>
+            <td>Auto-renews monthly</td>
+          </tr>
+          <tr>
+            <td>Sleepdrift Yearly</td>
+            <td>1 year, with a 3-day free trial</td>
+            <td>US$14.99</td>
+            <td>Auto-renews yearly</td>
+          </tr>
+          <tr>
+            <td>Sleepdrift Lifetime</td>
+            <td>One-time, non-consumable</td>
+            <td>US$24.99</td>
+            <td>Does not renew</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Auto-renewal</h3>
+    <p>The Monthly and Yearly options are <strong>auto-renewing subscriptions</strong>. Payment is charged to your Apple Account at confirmation of purchase. <strong>Your subscription automatically renews unless auto-renewal is turned off at least 24 hours before the end of the current period.</strong> Your Apple Account is charged for renewal within 24 hours prior to the end of the current period, at the price of the selected plan.</p>
+
+    <h3>Cancellation and management</h3>
+    <p>You can manage your subscription and turn off auto-renewal at any time in <strong>Settings &gt; Apple Account &gt; Subscriptions</strong> on your device. Cancellation takes effect at the end of the current paid period &mdash; you keep access until then. <strong>Deleting the app does not cancel your subscription.</strong> The developer cannot cancel, refund, or modify your subscription on your behalf; only Apple can.</p>
+
+    <h3>Free trial</h3>
+    <p>The Yearly subscription includes a <strong>3-day free trial</strong>. If you do not cancel at least 24 hours before the trial ends, it converts automatically into a paid Yearly subscription and your Apple Account is charged. <strong>If you purchase a subscription during a free trial period, any unused portion of that free trial is forfeited</strong> when you make the purchase. Free-trial eligibility is determined by Apple and a trial may be offered only once.</p>
+
+    <h3>Lifetime purchase</h3>
+    <p>The Lifetime option is a one-time, non-consumable in-app purchase. It does not auto-renew, there is nothing to cancel, and it grants access to the app on Apple Accounts eligible under Apple's terms. "Lifetime" refers to the lifetime of the app and its availability on the App Store, and does not constitute a guarantee that the app will remain available or supported indefinitely.</p>
+
+    <h3>Payments, refunds and restoring purchases</h3>
+    <p>All purchases are processed and managed by <strong>Apple</strong>, not by the developer. We never receive, see, or store your payment details. Refunds are handled solely by Apple in accordance with the App Store terms &mdash; request one at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>. We are not able to issue refunds directly. You can restore an existing purchase on a new or reset device using the "Restore Purchases" option in the app, provided you are signed in to the same Apple Account used for the original purchase.</p>
+
+    <div class="warn">
+      <h2>5. Not medical advice</h2>
+      <p class="lead"><strong>Sleepdrift is not a medical device and makes no medical or health claims.</strong></p>
+      <p>The app is intended for relaxation and general listening only. It is <strong>not intended to diagnose, treat, cure, prevent, or mitigate any disease, disorder, or medical condition</strong>, including insomnia, sleep apnoea, tinnitus, anxiety, ADHD, or any other condition. It has not been evaluated or approved by the U.S. Food and Drug Administration or by any other regulatory authority, and nothing in the app or on this website should be read as a claim to any therapeutic or clinical benefit.</p>
+      <p>Nothing provided by the app constitutes medical advice, and it is not a substitute for professional medical advice, diagnosis, or treatment. <strong>If you have a sleep problem or any other health concern, consult a qualified healthcare professional.</strong> Never disregard or delay seeking professional medical advice because of something you encountered in this app.</p>
+      <p><strong>Hearing safety and safe use.</strong> Listen at a moderate volume; prolonged exposure to loud audio can damage your hearing. Do not use Sleepdrift while driving, operating machinery, or in any other situation where reduced awareness of your surroundings could be dangerous, or where you need to be able to hear alarms or warnings.</p>
+    </div>
+
+    <h2>6. Licence and acceptable use</h2>
+    <p>Subject to these Terms and to the Apple Standard EULA, you are granted a limited, non-exclusive, non-transferable, revocable licence to use Sleepdrift for your own personal, non-commercial purposes on Apple-branded devices that you own or control.</p>
+    <p>You may not: reverse engineer, decompile, or disassemble the app or its DSP engine except to the extent that applicable law expressly permits it; copy, redistribute, sell, sublicense, rent, or lease the app; remove or obscure any proprietary notices; or use the app in any unlawful way or in breach of the App Store terms.</p>
+
+    <h2>7. Intellectual property</h2>
+    <p>Sleepdrift, including its audio synthesis engine, design, and brand, is owned by the developer and protected by copyright and other laws. These Terms grant you no ownership rights in the app. All rights not expressly granted are reserved.</p>
+
+    <h2>8. Privacy</h2>
+    <p>Sleepdrift collects no data whatsoever and requests zero permissions. Settings and saved mixes are stored locally on your device and never leave it. See the <a href="privacy.html">Privacy Policy</a> for the full detail.</p>
+
+    <h2>9. Disclaimer of warranties</h2>
+    <p>To the maximum extent permitted by law, the app is provided <strong>"as is" and "as available", without warranties of any kind</strong>, whether express or implied, including any implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the app will be uninterrupted, error-free, or that it will produce any particular result, including any effect on your sleep.</p>
+    <p>Some jurisdictions do not allow the exclusion of certain warranties, so some of the above may not apply to you. Nothing in these Terms limits your statutory consumer rights.</p>
+
+    <h2>10. Limitation of liability</h2>
+    <p>To the maximum extent permitted by law, the developer shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for any loss of data, profits, or goodwill, arising out of or in connection with your use of, or inability to use, the app. Our total aggregate liability arising out of or relating to the app shall not exceed the amount you actually paid for it in the twelve months preceding the claim.</p>
+
+    <h2>11. Third-party beneficiary</h2>
+    <p>You acknowledge and agree that <strong>Apple, and Apple's subsidiaries, are third-party beneficiaries of these Terms</strong>, and that upon your acceptance of these Terms Apple will have the right (and will be deemed to have accepted the right) to enforce these Terms against you as a third-party beneficiary. You further acknowledge that Apple has no obligation to furnish any maintenance or support services with respect to the app, and that any claim relating to the app is a matter between you and the developer, not Apple, except as set out in the Apple Standard EULA.</p>
+
+    <h2>12. Changes to the app and to these Terms</h2>
+    <p>We may update the app, add or remove sounds or features, or modify these Terms. If we change these Terms materially we will update this page and revise the effective date above. Continued use of the app after a change constitutes acceptance of the revised Terms. Where a change to a subscription price applies to you, Apple will seek your consent in the manner required by the App Store terms before the new price takes effect.</p>
+
+    <h2>13. Termination</h2>
+    <p>These Terms apply until terminated. Your licence ends automatically if you fail to comply with them. You may terminate at any time by deleting the app &mdash; but remember that <strong>deleting the app does not cancel an active subscription</strong>; cancel it in Settings &gt; Apple Account &gt; Subscriptions.</p>
+
+    <h2>14. Contact</h2>
+    <p>Questions about these Terms? Email <a href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a>. We respond within 48 hours.</p>
+    <div class="note">
+      <p><strong>Developer:</strong> MD Shahariar Nazim Joy &middot; <strong>Email:</strong> <a href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a> &middot; <strong>Effective date:</strong> 12 July 2026 &middot; <strong>EULA:</strong> <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Apple Standard EULA</a></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 MD Shahariar Nazim Joy</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

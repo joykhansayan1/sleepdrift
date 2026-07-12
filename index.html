@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleepdrift: White Noise Mixer</title>
+<meta name="description" content="Sleepdrift is an iOS white-noise and sleep-sounds app. 54 sounds, all synthesised live on your device in real time. Nothing loops. Multi-track mixer, fade-out sleep timer, saved mixes.">
+<style>
+  :root{
+    --bg:#0B0C19;
+    --surface:#16182B;
+    --surface-2:#1E2138;
+    --text:#F2F3FA;
+    --muted:#B3B7CD;
+    --accent:#7367FB;
+    --accent-soft:rgba(115,103,251,0.14);
+    --border:rgba(242,243,250,0.10);
+    --radius:14px;
+    --maxw:960px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Helvetica Neue",sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover,a:focus{text-decoration:underline;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,12,25,0.92);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;
+    padding:14px 20px;max-width:var(--maxw);margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:9px;
+    font-weight:700;font-size:1.05rem;color:var(--text);
+    text-decoration:none;margin-right:auto;letter-spacing:-0.01em;
+  }
+  .brand:hover{text-decoration:none;}
+  .brand .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft);
+    flex:none;
+  }
+  .nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;}
+  .nav a{color:var(--muted);font-size:0.95rem;font-weight:500;text-decoration:none;}
+  .nav a:hover,.nav a:focus{color:var(--text);text-decoration:none;}
+  .nav a[aria-current="page"]{color:var(--text);font-weight:600;}
+
+  /* Hero */
+  .hero{
+    padding:76px 0 64px;
+    text-align:center;
+    background:
+      radial-gradient(1000px 460px at 50% -12%, rgba(115,103,251,0.22), transparent 70%);
+    border-bottom:1px solid var(--border);
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:0.78rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border:1px solid rgba(115,103,251,0.32);
+    padding:6px 14px;border-radius:999px;
+    margin:0 0 22px;
+  }
+  h1{
+    font-size:2.6rem;line-height:1.14;margin:0 0 18px;
+    letter-spacing:-0.025em;font-weight:800;
+  }
+  h1 .accent{color:var(--accent);}
+  .lede{
+    font-size:1.16rem;color:var(--muted);
+    max-width:640px;margin:0 auto 30px;
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    list-style:none;margin:0;padding:0;
+  }
+  .hero-meta li{
+    font-size:0.86rem;color:var(--muted);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:7px 14px;border-radius:999px;
+  }
+
+  /* Sections */
+  section{padding:64px 0;border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:0;}
+  h2{
+    font-size:1.75rem;line-height:1.25;margin:0 0 14px;
+    letter-spacing:-0.02em;font-weight:700;
+  }
+  h3{font-size:1.06rem;margin:0 0 8px;font-weight:650;letter-spacing:-0.01em;}
+  .section-lede{color:var(--muted);max-width:640px;margin:0 0 34px;}
+  p{margin:0 0 16px;}
+  p:last-child{margin-bottom:0;}
+
+  /* Cards */
+  .grid{display:grid;gap:16px;grid-template-columns:1fr;}
+  @media(min-width:680px){.grid.cols-2{grid-template-columns:1fr 1fr;}}
+  @media(min-width:680px){.grid.cols-3{grid-template-columns:repeat(3,1fr);}}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .card p{color:var(--muted);font-size:0.96rem;margin:0;}
+  .card .icon{
+    display:flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:10px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:1.15rem;font-weight:700;
+    margin-bottom:14px;
+  }
+
+  /* Highlight panel */
+  .panel{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid rgba(115,103,251,0.28);
+    border-radius:18px;
+    padding:32px;
+  }
+  .panel h2{margin-bottom:12px;}
+  .panel p{color:var(--muted);}
+  .panel p strong{color:var(--text);}
+
+  /* Sound tags */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;}
+  .tags li{
+    font-size:0.88rem;color:var(--muted);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:7px 13px;border-radius:8px;
+  }
+  .count{
+    display:inline-block;font-weight:800;color:var(--accent);
+  }
+
+  /* Pricing */
+  .price-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px;
+    display:flex;flex-direction:column;
+  }
+  .price-card.featured{border-color:rgba(115,103,251,0.5);background:linear-gradient(180deg,var(--surface-2),var(--surface));}
+  .price-card .tier{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;}
+  .price-card.featured .tier{color:var(--accent);}
+  .price-card .amount{font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin:0 0 4px;}
+  .price-card .per{font-size:0.9rem;color:var(--muted);margin:0 0 14px;}
+  .price-card .note{font-size:0.9rem;color:var(--muted);margin:0;}
+  .badge{
+    display:inline-block;font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid rgba(115,103,251,0.32);
+    padding:4px 10px;border-radius:999px;margin-bottom:12px;align-self:flex-start;
+  }
+  .fineprint{
+    color:var(--muted);font-size:0.88rem;
+    margin-top:24px;padding-top:20px;border-top:1px solid var(--border);
+  }
+
+  /* Links row */
+  .linkrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
+  .btn{
+    display:inline-block;
+    background:var(--accent);color:#fff;
+    font-weight:650;font-size:0.96rem;
+    padding:12px 22px;border-radius:10px;
+    text-decoration:none;
+  }
+  .btn:hover,.btn:focus{background:#5D50F0;text-decoration:none;color:#fff;}
+  .btn-ghost{
+    background:transparent;color:var(--text);
+    border:1px solid var(--border);
+  }
+  .btn-ghost:hover,.btn-ghost:focus{background:var(--surface);color:var(--text);border-color:var(--accent);}
+
+  /* Footer */
+  .site-footer{
+    border-top:1px solid var(--border);
+    background:#090A15;
+    padding:36px 0;
+    color:var(--muted);font-size:0.9rem;
+  }
+  .footer-inner{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:0;padding:0;}
+  .footer-links a{color:var(--muted);}
+  .footer-links a:hover,.footer-links a:focus{color:var(--text);}
+  .site-footer p{margin:0;}
+
+  @media(min-width:760px){
+    h1{font-size:3.2rem;}
+    h2{font-size:2rem;}
+  }
+  @media(max-width:420px){
+    h1{font-size:2.15rem;}
+    .hero{padding:56px 0 48px;}
+    section{padding:52px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Sleepdrift</a>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">iOS &middot; White noise &amp; sleep sounds</p>
+      <h1 id="hero-title">Sleepdrift:<br><span class="accent">White Noise Mixer</span></h1>
+      <p class="lede">54 sounds, generated live on your device by a real-time DSP engine. Layer them, fade them, drift off. Nothing loops, because nothing is a recording.</p>
+      <ul class="hero-meta">
+        <li>54 sounds</li>
+        <li>Synthesised in real time</li>
+        <li>Multi-track mixer</li>
+        <li>Sleep timer</li>
+        <li>Works offline</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">What Sleepdrift does</h2>
+      <p class="section-lede">A white-noise and sleep-sounds app built around a mixer, not a playlist. Choose your sounds, set each one's level, and let the timer fade everything to silence while you sleep.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="icon" aria-hidden="true">&#9835;</div>
+          <h3>Multi-track mixer</h3>
+          <p>Layer any combination of sounds at once. Every track gets its own volume fader, so rain under a fan under a distant thunderstorm is exactly as loud as you want it.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">&#9201;</div>
+          <h3>Fade-out sleep timer</h3>
+          <p>Set a duration and the mix gently fades out to silence rather than cutting off abruptly, so the ending never wakes you.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">&#9733;</div>
+          <h3>Saved mixes</h3>
+          <p>Found the blend that works? Save it and bring it back in one tap the next night. Your mixes live on your device.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">&#9654;</div>
+          <h3>Background audio &amp; Control Center</h3>
+          <p>Keeps playing when you lock your phone or switch apps, with playback controls right in Control Center.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dsp-title">
+    <div class="wrap">
+      <div class="panel">
+        <h2 id="dsp-title">Synthesised live. Never looped.</h2>
+        <p><strong>Every sound in Sleepdrift is synthesised on your device in real time by a DSP engine built on AVAudioEngine.</strong> There are no audio recordings and no audio files in the app at all.</p>
+        <p>That means there is no loop point to notice, no seam that repeats every thirty seconds, and no sample that eventually starts sounding familiar. The rain you hear at 3am is being generated at that moment, and it is not the same rain you heard at midnight. Sound is computed, not played back &mdash; so it also works entirely offline, with no downloads and no streaming.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sounds-title">
+    <div class="wrap">
+      <h2 id="sounds-title"><span class="count">54</span> sounds to mix</h2>
+      <p class="section-lede">Weather, water, air, fire, machines, nature, noise colours, and the deep human sounds that settle a restless mind.</p>
+      <ul class="tags">
+        <li>Rain</li>
+        <li>Thunderstorm</li>
+        <li>Ocean</li>
+        <li>Streams</li>
+        <li>Wind</li>
+        <li>Campfire</li>
+        <li>Fans</li>
+        <li>Air conditioner</li>
+        <li>Airplane cabin</li>
+        <li>Train</li>
+        <li>Crickets</li>
+        <li>Night forest</li>
+        <li>Brown noise</li>
+        <li>Pink noise</li>
+        <li>White noise</li>
+        <li>Grey noise</li>
+        <li>Blue noise</li>
+        <li>Violet noise</li>
+        <li>Singing bowl drones</li>
+        <li>Heartbeat</li>
+        <li>Womb sounds</li>
+        <li>Shushing</li>
+        <li>Coffee shop</li>
+        <li>Library</li>
+      </ul>
+      <p class="fineprint">A selection from the full library of 54 synthesised sounds.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">No data. No accounts. No permissions.</h2>
+      <p class="section-lede">Sleepdrift collects nothing. There are no analytics, no tracking, no third-party SDKs, no ads, and no login. The app requests zero permissions &mdash; no microphone, no camera, no notifications, no location.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Zero data collected</h3>
+          <p>Nothing about you is gathered, profiled, or transmitted to any server.</p>
+        </div>
+        <div class="card">
+          <h3>Stored on device only</h3>
+          <p>Your settings and saved mixes stay in local storage on your iPhone and never leave it.</p>
+        </div>
+        <div class="card">
+          <h3>Nothing sold or shared</h3>
+          <p>There is no data to sell or share, and no third parties involved.</p>
+        </div>
+      </div>
+      <div class="linkrow" style="margin-top:22px;">
+        <a class="btn btn-ghost" href="privacy.html">Read the full privacy policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pricing-title">
+    <div class="wrap">
+      <h2 id="pricing-title">Pricing</h2>
+      <p class="section-lede"><strong>A purchase is required to use Sleepdrift.</strong> The app is behind a paywall &mdash; you will need an active subscription or the one-time Lifetime purchase to access the sounds and the mixer. There is no free tier.</p>
+      <div class="grid cols-3">
+        <div class="price-card">
+          <p class="tier">Monthly</p>
+          <p class="amount">US$2.99</p>
+          <p class="per">per month, auto-renewing</p>
+          <p class="note">Renews every month until cancelled.</p>
+        </div>
+        <div class="price-card featured">
+          <span class="badge">3-day free trial</span>
+          <p class="tier">Yearly</p>
+          <p class="amount">US$14.99</p>
+          <p class="per">per year, auto-renewing</p>
+          <p class="note">Starts with a 3-day free trial, then renews every year until cancelled.</p>
+        </div>
+        <div class="price-card">
+          <p class="tier">Lifetime</p>
+          <p class="amount">US$24.99</p>
+          <p class="per">one-time purchase</p>
+          <p class="note">Not a subscription. Nothing to renew and nothing to cancel.</p>
+        </div>
+      </div>
+      <p class="fineprint">Prices shown are US App Store prices and vary by region. Subscriptions renew automatically unless auto-renewal is turned off at least 24 hours before the end of the current period. All purchases are processed and managed by Apple &mdash; manage or cancel at any time in Settings &gt; Apple Account &gt; Subscriptions. Full details are in the <a href="terms.html">Terms of Use</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="help-title">
+    <div class="wrap">
+      <h2 id="help-title">Questions?</h2>
+      <p class="section-lede">The support page covers mixing, the sleep timer, offline use, restoring purchases, and cancelling. If your answer is not there, email us &mdash; we reply within 48 hours.</p>
+      <div class="linkrow">
+        <a class="btn" href="support.html">Go to support</a>
+        <a class="btn btn-ghost" href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 MD Shahariar Nazim Joy</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &middot; Sleepdrift: White Noise Mixer</title>
+<meta name="description" content="Support and FAQ for Sleepdrift: White Noise Mixer. Mixing sounds, the sleep timer, background and offline playback, restoring purchases, cancelling, and privacy. Contact dmjks120@gmail.com.">
+<style>
+  :root{
+    --bg:#0B0C19;
+    --surface:#16182B;
+    --surface-2:#1E2138;
+    --text:#F2F3FA;
+    --muted:#B3B7CD;
+    --accent:#7367FB;
+    --accent-soft:rgba(115,103,251,0.14);
+    --border:rgba(242,243,250,0.10);
+    --radius:14px;
+    --maxw:760px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Helvetica Neue",sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover,a:focus{text-decoration:underline;}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,12,25,0.92);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;
+    padding:14px 20px;max-width:1000px;margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:9px;
+    font-weight:700;font-size:1.05rem;color:var(--text);
+    text-decoration:none;margin-right:auto;letter-spacing:-0.01em;
+  }
+  .brand:hover{text-decoration:none;}
+  .brand .dot{
+    width:12px;height:12px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft);
+    flex:none;
+  }
+  .nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;}
+  .nav a{color:var(--muted);font-size:0.95rem;font-weight:500;text-decoration:none;}
+  .nav a:hover,.nav a:focus{color:var(--text);text-decoration:none;}
+  .nav a[aria-current="page"]{color:var(--text);font-weight:600;}
+
+  .page-head{
+    padding:56px 0 32px;
+    border-bottom:1px solid var(--border);
+    background:radial-gradient(800px 340px at 50% -30%, rgba(115,103,251,0.18), transparent 70%);
+  }
+  h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px;letter-spacing:-0.025em;font-weight:800;}
+  .effective{color:var(--muted);font-size:0.98rem;margin:0;}
+
+  main{padding:40px 0 64px;}
+  h2{
+    font-size:1.35rem;line-height:1.3;margin:44px 0 18px;
+    letter-spacing:-0.015em;font-weight:700;padding-top:8px;
+  }
+  h2:first-of-type{margin-top:0;}
+  h3{font-size:1.05rem;margin:0 0 8px;font-weight:650;color:var(--text);}
+  p{margin:0 0 16px;color:var(--muted);}
+  p:last-child{margin-bottom:0;}
+  strong{color:var(--text);font-weight:650;}
+  ol,ul{margin:0 0 16px;padding-left:22px;color:var(--muted);}
+  li{margin-bottom:8px;}
+  li:last-child{margin-bottom:0;}
+  li::marker{color:var(--accent);}
+
+  /* Contact card */
+  .contact{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid rgba(115,103,251,0.30);
+    border-radius:18px;
+    padding:26px;
+    margin:0 0 8px;
+  }
+  .contact h2{margin-top:0;font-size:1.2rem;}
+  .contact p{margin-bottom:14px;}
+  .contact .email{
+    display:inline-block;
+    background:var(--accent);color:#fff;
+    font-weight:650;font-size:0.98rem;
+    padding:12px 22px;border-radius:10px;
+    text-decoration:none;
+  }
+  .contact .email:hover,.contact .email:focus{background:#5D50F0;text-decoration:none;color:#fff;}
+  .response{
+    display:flex;align-items:center;gap:8px;
+    margin-top:16px;font-size:0.93rem;color:var(--muted);
+  }
+  .response .pill{
+    display:inline-block;
+    font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid rgba(115,103,251,0.32);
+    padding:4px 11px;border-radius:999px;
+  }
+
+  /* FAQ */
+  .faq{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+  .faq > li{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    margin:0;
+  }
+  .faq > li::marker{content:"";}
+  .faq p{font-size:0.98rem;}
+  .faq ol,.faq ul{font-size:0.98rem;margin-top:10px;}
+
+  .note{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:10px;
+    padding:16px 18px;
+    margin:24px 0 0;
+  }
+  .note p{margin:0;font-size:0.95rem;}
+
+  .site-footer{
+    border-top:1px solid var(--border);
+    background:#090A15;
+    padding:36px 0;
+    color:var(--muted);font-size:0.9rem;
+  }
+  .footer-inner{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;max-width:1000px;}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:0;padding:0;}
+  .footer-links a{color:var(--muted);}
+  .footer-links a:hover,.footer-links a:focus{color:var(--text);}
+  .footer-links li{margin:0;}
+  .site-footer p{margin:0;}
+  .site-footer li::marker{content:"";}
+
+  @media(min-width:760px){h1{font-size:2.5rem;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Sleepdrift</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="support.html" aria-current="page">Support</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>Support</h1>
+    <p class="effective">Help with Sleepdrift: White Noise Mixer</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact us</h2>
+      <p>Question, bug, feature idea, or a problem with a purchase? Email us directly &mdash; a real person reads every message.</p>
+      <p><a class="email" href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a></p>
+      <p class="response"><span class="pill">Response time</span> We reply <strong>within 48 hours</strong>.</p>
+    </section>
+
+    <h2>Frequently asked questions</h2>
+    <ul class="faq">
+
+      <li>
+        <h3>How do I mix sounds?</h3>
+        <p>Sleepdrift is a multi-track mixer, so you are not limited to one sound at a time. Tap any sound to add it to your mix and it starts playing immediately. Tap more sounds to layer them on top &mdash; you can combine as many as you like.</p>
+        <p>Each sound you add gets <strong>its own volume fader</strong>. Drag a fader to set how loud that one sound sits in the mix, independently of the others. That is how you get a quiet fan under heavy rain with just a hint of distant thunder. Tap a playing sound again to remove it from the mix.</p>
+        <p>When you have a blend you like, <strong>save it as a mix</strong> and it will be waiting for you the next night &mdash; one tap to bring back every sound and every fader level exactly as you left them.</p>
+      </li>
+
+      <li>
+        <h3>How does the sleep timer work?</h3>
+        <p>Set a duration and the timer counts down while your mix plays. When it reaches the end, Sleepdrift <strong>gently fades the audio out to silence</strong> rather than stopping abruptly &mdash; an abrupt cut is exactly the kind of thing that pulls you out of light sleep, so the app avoids it.</p>
+        <p>You can keep using the mixer while the timer runs, and you can change or cancel the timer at any time.</p>
+      </li>
+
+      <li>
+        <h3>Does it play in the background?</h3>
+        <p>Yes. Sleepdrift keeps playing when you lock your iPhone or switch to another app. You also get playback controls in <strong>Control Center</strong> and on the Lock Screen, so you can pause or resume without reopening the app.</p>
+      </li>
+
+      <li>
+        <h3>Does it work offline?</h3>
+        <p><strong>Yes &mdash; entirely.</strong> Every one of the 54 sounds is <strong>synthesised on your device in real time</strong> by the app's built-in DSP engine. The app contains no audio recordings and no audio files at all, so there is nothing to download and nothing to stream.</p>
+        <p>Sleepdrift works perfectly in Airplane Mode, on a plane, in a basement, or anywhere else with no signal. A side effect of generating sound rather than replaying it: <strong>nothing loops</strong>. There is no repeating seam to notice, because the audio you hear is being computed as you listen and is never the same twice.</p>
+      </li>
+
+      <li>
+        <h3>How do I restore my purchases?</h3>
+        <p>If you have reinstalled the app, reset your device, or moved to a new iPhone, use the <strong>"Restore Purchases"</strong> option in the app. Your purchase is tied to your Apple Account, so make sure you are signed in to the <strong>same Apple Account you used when you bought it</strong> &mdash; this is the most common reason a restore appears to fail.</p>
+        <p>Still not restoring? Check that you have a network connection (restoring talks to the App Store, even though the sounds themselves do not), then email <a href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a> and we will help.</p>
+      </li>
+
+      <li>
+        <h3>How do I cancel my subscription?</h3>
+        <p>Subscriptions are managed by Apple, not by us, so you cancel through your device:</p>
+        <ol>
+          <li>Open the <strong>Settings</strong> app.</li>
+          <li>Tap your name at the top &mdash; your <strong>Apple Account</strong>.</li>
+          <li>Tap <strong>Subscriptions</strong>.</li>
+          <li>Select <strong>Sleepdrift</strong> and tap <strong>Cancel Subscription</strong>.</li>
+        </ol>
+        <p>Cancel <strong>at least 24 hours before the end of the current period</strong>, otherwise it renews for another period. You keep access until the end of the period you have already paid for. If you are on the 3-day free trial, cancel at least 24 hours before it ends to avoid being charged.</p>
+        <p><strong>Deleting the app does not cancel your subscription.</strong> You have to cancel it in Settings.</p>
+        <p>The <strong>Lifetime</strong> purchase is a one-time purchase, not a subscription &mdash; there is nothing to cancel. For refunds, Apple handles all billing: visit <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p>
+      </li>
+
+      <li>
+        <h3>Why is a purchase required?</h3>
+        <p>Sleepdrift is a paid app with no free tier &mdash; you need an active subscription or the one-time Lifetime purchase to use it. That is a deliberate choice.</p>
+        <p>The alternative business model for a free sleep app is advertising and data collection: an SDK that watches what you do, an ad network that profiles you, a "free" tier paid for with your attention and your information. <strong>Sleepdrift collects no data and shows no ads, and paying for it directly is what makes that possible.</strong> You are the customer rather than the product.</p>
+        <p>Choose Monthly (US$2.99), Yearly (US$14.99, with a 3-day free trial), or a one-time Lifetime purchase (US$24.99). Prices are US App Store prices and vary by region. See the <a href="terms.html">Terms of Use</a> for the full subscription terms.</p>
+      </li>
+
+      <li>
+        <h3>Do you collect my data?</h3>
+        <p><strong>No. Sleepdrift collects no data whatsoever.</strong> No analytics, no tracking, no third-party SDKs, no ads, no accounts, no login. The app requests <strong>zero permissions</strong> &mdash; it will never ask for your microphone, camera, notifications, location, contacts, or photos, because it does not use any of them.</p>
+        <p>Your settings and saved mixes are stored locally on your device and never leave it. No data is transmitted to any server &mdash; there is no server. The only network activity is Apple's own App Store and StoreKit for purchases, which Apple handles; the developer never receives your payment details.</p>
+        <p>The full detail is in the <a href="privacy.html">Privacy Policy</a>.</p>
+      </li>
+
+      <li>
+        <h3>The sound stopped, or I hear nothing</h3>
+        <p>Check the obvious first: your device is not on silent or muted, the volume is up, and at least one sound is added to the mix with its fader above zero. If a sleep timer finished, the audio will have faded out by design &mdash; just start it again.</p>
+        <p>If another audio app took over playback, return to Sleepdrift and press play. Still stuck? Email <a href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a> with your iPhone model and iOS version and we will get to the bottom of it.</p>
+      </li>
+
+    </ul>
+
+    <div class="note">
+      <p><strong>A reminder:</strong> Sleepdrift is a relaxation and listening app. It is not a medical device, and it makes no claim to diagnose, treat, or cure any condition, including insomnia. If you have a persistent sleep problem, please speak to a qualified healthcare professional. See the <a href="terms.html">Terms of Use</a>.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 MD Shahariar Nazim Joy</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="mailto:dmjks120@gmail.com">dmjks120@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
